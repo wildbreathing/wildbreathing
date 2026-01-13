@@ -16,17 +16,30 @@ Sitio web oficial de Wild Breathing - Terapia respiratoria y bienestar.
 - ✅ Páginas legales (Aviso Legal, Privacidad, Cookies)
 - ✅ SEO optimizado (robots.txt, sitemap.xml)
 
-## 🚀 Despliegue
+## 🚀 Despliegue Automático
 
-El sitio está configurado para desplegarse en Netlify. Ver `INSTRUCCIONES-SUBIR-NETLIFY.md` para detalles completos.
+Este repositorio está configurado para **despliegue automático en Netlify** usando GitHub.
 
-### Deployment rápido
+### ⚡ Auto-Deploy
+Cada vez que hagas `git push` a la rama `main`, el sitio se desplegará automáticamente en Netlify en 1-2 minutos.
 
-1. Conectar repositorio de GitHub a Netlify
-2. Configurar build settings:
-   - Build command: (ninguno, es estático)
-   - Publish directory: `/`
-3. Deploy automático en cada push a `main`
+### 📖 Configuración inicial
+Ver **[NETLIFY-SETUP.md](./NETLIFY-SETUP.md)** para instrucciones completas de cómo conectar este repositorio con Netlify.
+
+### 📋 Archivos de configuración
+- `netlify.toml` - Configuración principal, headers de seguridad, optimización de cache
+- `_redirects` - Pretty URLs y redirecciones
+- `NETLIFY-SETUP.md` - Guía completa de configuración
+
+### 🔄 Workflow
+```bash
+# Hacer cambios en el código
+git add .
+git commit -m "feat: nueva funcionalidad"
+git push origin main
+
+# Netlify desplegará automáticamente en ~2 minutos
+```
 
 ## 🛠️ Tecnologías
 
@@ -54,7 +67,10 @@ El sitio está configurado para desplegarse en Netlify. Ver `INSTRUCCIONES-SUBIR
 ├── js/                    # Scripts JavaScript
 ├── images/                # Recursos gráficos
 ├── robots.txt             # Configuración para bots
-└── sitemap.xml            # Mapa del sitio
+├── sitemap.xml            # Mapa del sitio
+├── netlify.toml           # Configuración de Netlify
+├── _redirects             # Redirecciones y pretty URLs
+└── NETLIFY-SETUP.md       # Guía de despliegue automático
 ```
 
 ## 🔐 Credenciales de prueba

@@ -1,0 +1,22 @@
+# Redirecciones y reglas de reescritura para Netlify
+
+# Redirección de home a raíz
+/home / 301
+
+# Redirección de www a dominio principal (cuando se configure)
+https://www.wildbreathing.com/* https://wildbreathing.com/:splat 301!
+
+# Manejo de rutas sin extensión (pretty URLs)
+/sobre-mi /sobre-mi.html 200
+/dashboard /dashboard.html 200
+/login /login.html 200
+/contacte /contacte.html 200
+/captacion /captacion.html 200
+/gracies /gracies.html 200
+/avis-legal /avis-legal.html 200
+/privacitat /privacitat.html 200
+/cookies /cookies.html 200
+/reset-password /reset-password.html 200
+
+# Página 404 personalizada - mantener la URL original
+/* /index.html 404
