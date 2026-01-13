@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gràcies! | Wild Breathing</title>
+    <link rel="canonical" href="https://wildbreathing.com/gracies.html">
+    <meta name="robots" content="noindex, nofollow">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #5AB9B8 0%, #4A90A4 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+            color: white;
+        }
+        
+        .container {
+            max-width: 600px;
+            text-align: center;
+            animation: fadeInUp 0.6s ease;
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .checkmark {
+            width: 100px;
+            height: 100px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0 auto 2rem;
+            font-size: 3rem;
+            animation: scaleIn 0.5s ease 0.3s both;
+        }
+        
+        @keyframes scaleIn {
+            from {
+                transform: scale(0);
+            }
+            to {
+                transform: scale(1);
+            }
+        }
+        
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+        
+        p {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+            opacity: 0.95;
+        }
+        
+        .highlight {
+            background: rgba(255,255,255,0.2);
+            padding: 0.3rem 0.6rem;
+            border-radius: 8px;
+            font-weight: 600;
+        }
+        
+        .buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+        }
+        
+        .btn {
+            background: white;
+            color: #5AB9B8;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+        }
+        
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+        
+        .btn-secondary:hover {
+            background: white;
+            color: #5AB9B8;
+        }
+        
+        .social {
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.3);
+        }
+        
+        .social p {
+            font-size: 1rem;
+            margin-bottom: 1rem;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+        }
+        
+        .social-link {
+            width: 50px;
+            height: 50px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-decoration: none;
+            color: white;
+            font-size: 1.5rem;
+            transition: all 0.3s;
+        }
+        
+        .social-link:hover {
+            background: white;
+            color: #5AB9B8;
+            transform: scale(1.1);
+        }
+        
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+            
+            p {
+                font-size: 1rem;
+            }
+            
+            .buttons {
+                flex-direction: column;
+            }
+            
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="checkmark">✅</div>
+        
+        <h1>Gràcies!</h1>
+        
+        <p>
+            Hem rebut el teu missatge correctament.<br>
+            Et <span class="highlight">respondré en menys de 24 hores</span>.
+        </p>
+        
+        <p>
+            Mentrestant, si tens qualsevol dubte urgent,<br>
+            contacta'm directament per WhatsApp:
+        </p>
+        
+        <div class="buttons">
+            <a href="https://wa.me/34640915772?text=Hola%20Laura!%20Acabo%20de%20enviar%20el%20formulario" 
+               class="btn" 
+               target="_blank" rel="noopener noreferrer" 
+               rel="noopener noreferrer">
+                📱 WhatsApp 640 915 772
+            </a>
+            
+            <a href="index.html" class="btn btn-secondary">
+                ← Tornar a l'inici
+            </a>
+        </div>
+        
+        <div class="social">
+            <p>Segueix-me a Instagram per veure entrenaments i sortides:</p>
+            <div class="social-links">
+                <a href="https://instagram.com/lauraramytrail" 
+                   class="social-link" 
+                   target="_blank" rel="noopener noreferrer" 
+                   rel="noopener noreferrer"
+                   title="Instagram Professional">
+                    📷
+                </a>
+                <a href="https://instagram.com/lauraramy" 
+                   class="social-link" 
+                   target="_blank" rel="noopener noreferrer" 
+                   rel="noopener noreferrer"
+                   title="Instagram Personal">
+                    🏃
+                </a>
+            </div>
+            <p style="font-size: 0.9rem; margin-top: 1rem;">
+                @lauraramytrail · @lauraramy
+            </p>
+        </div>
+    </div>
+</body>
+</html>

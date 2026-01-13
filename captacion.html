@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="canonical" href="https://wildbreathing.com/captacion.html">
+    <title>Prova Gratuïta - Wild Breathing | Entrenament Trail + Yoga + Trekking</title>
+    <meta name="description" content="Reserva la teva sessió d'avaluació GRATUÏTA. Entrenament de força i trail amb Laura Ramírez. Places limitades.">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Nunito', sans-serif;
+            line-height: 1.6;
+            color: #2C3E50;
+            overflow-x: hidden;
+        }
+        
+        /* Hero Section - Conversió Màxima */
+        .hero-captacion {
+            background: linear-gradient(135deg, rgba(90, 185, 184, 0.95) 0%, rgba(74, 144, 164, 0.9) 100%),
+                        url('https://images.unsplash.com/photo-1551632811-561732d1e306?w=1920&q=80') center/cover;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            padding: 2rem;
+            position: relative;
+        }
+        
+        .hero-content-captacion {
+            max-width: 800px;
+            animation: fadeInUp 0.8s ease-out;
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .badge-oferta {
+            display: inline-block;
+            background: #FF6B6B;
+            color: white;
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            margin-bottom: 1.5rem;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        
+        .hero-captacion h1 {
+            font-family: 'Poppins', sans-serif;
+            font-size: clamp(2rem, 6vw, 4rem);
+            font-weight: 800;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+            text-shadow: 2px 2px 20px rgba(0,0,0,0.3);
+        }
+        
+        .hero-captacion .highlight {
+            color: #FFD93D;
+            text-decoration: underline;
+            text-decoration-color: #FFD93D;
+            text-decoration-thickness: 4px;
+        }
+        
+        .hero-captacion p {
+            font-size: clamp(1.1rem, 2vw, 1.4rem);
+            margin-bottom: 2rem;
+            opacity: 0.95;
+        }
+        
+        .cta-principal {
+            display: inline-block;
+            background: #FFD93D;
+            color: #2C3E50;
+            padding: 1.5rem 3rem;
+            border-radius: 50px;
+            font-size: 1.3rem;
+            font-weight: 800;
+            text-decoration: none;
+            box-shadow: 0 10px 30px rgba(255, 217, 61, 0.4);
+            transition: all 0.3s ease;
+            margin: 0.5rem;
+        }
+        
+        .cta-principal:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(255, 217, 61, 0.6);
+        }
+        
+        .cta-secundari {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            padding: 1.5rem 3rem;
+            border: 2px solid white;
+            border-radius: 50px;
+            font-size: 1.3rem;
+            font-weight: 700;
+            text-decoration: none;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+            margin: 0.5rem;
+        }
+        
+        .cta-secundari:hover {
+            background: white;
+            color: #5AB9B8;
+        }
+        
+        .trust-indicators {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+            font-size: 0.95rem;
+        }
+        
+        .trust-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .trust-item i {
+            font-size: 1.2rem;
+            color: #FFD93D;
+        }
+        
+        /* Secció Beneficis */
+        .beneficis {
+            padding: 4rem 2rem;
+            background: #F7F9FA;
+            overflow: hidden;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .section-title {
+            font-family: 'Poppins', sans-serif;
+            font-size: clamp(1.8rem, 4vw, 2.5rem);
+            text-align: center;
+            margin-bottom: 1.5rem;
+            color: #2C3E50;
+            line-height: 1.4;
+            padding: 0 1rem;
+            clear: both;
+        }
+        
+        .section-subtitle {
+            text-align: center;
+            font-size: 1.1rem;
+            color: #5A6C7D;
+            margin-bottom: 3rem;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.8;
+            padding: 0 1rem;
+            clear: both;
+        }
+        
+        .beneficis-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+            clear: both;
+        }
+        
+        .benefici-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(90, 185, 184, 0.1);
+            transition: all 0.3s ease;
+            overflow: hidden;
+        }
+        
+        .benefici-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(90, 185, 184, 0.2);
+        }
+        
+        .benefici-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #5AB9B8, #4A90A4);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            font-size: 1.8rem;
+            color: white;
+            flex-shrink: 0;
+        }
+        
+        .benefici-card h3 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: #2C3E50;
+            line-height: 1.5;
+            word-wrap: break-word;
+        }
+        
+        .benefici-card p {
+            color: #5A6C7D;
+            line-height: 1.8;
+            margin-bottom: 0;
+            font-size: 1rem;
+            word-wrap: break-word;
+        }
+        
+        /* Formulari Captació */
+        .formulari-captacio {
+            padding: 5rem 2rem;
+            background: linear-gradient(135deg, #5AB9B8 0%, #4A90A4 100%);
+            color: white;
+        }
+        
+        .form-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            padding: 3rem;
+            border-radius: 30px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        
+        .form-container h2 {
+            font-family: 'Poppins', sans-serif;
+            color: #2C3E50;
+            font-size: 2rem;
+            text-align: center;
+            margin-bottom: 1rem;
+        }
+        
+        .form-container p {
+            color: #5A6C7D;
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group label {
+            display: block;
+            color: #2C3E50;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+        
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid #E4E9ED;
+            border-radius: 15px;
+            font-size: 1rem;
+            font-family: 'Nunito', sans-serif;
+            transition: all 0.3s ease;
+        }
+        
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #5AB9B8;
+            box-shadow: 0 0 0 4px rgba(90, 185, 184, 0.1);
+        }
+        
+        .btn-submit {
+            width: 100%;
+            background: linear-gradient(135deg, #5AB9B8, #4A90A4);
+            color: white;
+            padding: 1.5rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .btn-submit:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(90, 185, 184, 0.4);
+        }
+        
+
+        
+        /* Urgència */
+        .urgencia {
+            padding: 3rem 2rem;
+            background: #FF6B6B;
+            color: white;
+            text-align: center;
+        }
+        
+        .urgencia h3 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+        }
+        
+        .places-limitades {
+            font-size: 1.2rem;
+            font-weight: 700;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-captacion {
+                min-height: 90vh;
+                padding: 1.5rem 1rem;
+            }
+            
+            .hero-captacion h1 {
+                font-size: 1.8rem;
+                line-height: 1.3;
+                margin-bottom: 1rem;
+            }
+            
+            .hero-captacion p {
+                font-size: 1rem;
+                margin-bottom: 1.5rem;
+            }
+            
+            .cta-principal,
+            .cta-secundari {
+                display: block;
+                margin: 1rem auto;
+                max-width: 280px;
+                padding: 1.2rem 2rem;
+                font-size: 1.1rem;
+            }
+            
+            .trust-indicators {
+                flex-direction: column;
+                align-items: center;
+                gap: 1rem;
+            }
+            
+            .beneficis {
+                padding: 3rem 1rem;
+            }
+            
+            .section-title {
+                font-size: 1.6rem;
+                margin-bottom: 1rem;
+            }
+            
+            .section-subtitle {
+                font-size: 1rem;
+                margin-bottom: 2rem;
+                padding: 0 0.5rem;
+            }
+            
+            .beneficis-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+                margin-top: 1.5rem;
+            }
+            
+            .benefici-card {
+                padding: 1.5rem;
+            }
+            
+            .benefici-card h3 {
+                font-size: 1.2rem;
+                margin-bottom: 0.8rem;
+            }
+            
+            .benefici-card p {
+                font-size: 0.95rem;
+                line-height: 1.7;
+            }
+            
+            .form-container {
+                padding: 2rem 1.5rem;
+            }
+            
+            .form-container h2 {
+                font-size: 1.5rem;
+            }
+            
+            .badge-oferta {
+                font-size: 0.8rem;
+                padding: 0.4rem 1rem;
+            }
+        }
+        
+        /* WhatsApp Float Button */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #25D366;
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: white;
+            box-shadow: 0 8px 20px rgba(37, 211, 102, 0.4);
+            z-index: 1000;
+            text-decoration: none;
+            animation: bounce 2s infinite;
+        }
+        
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
+        }
+        
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero de Captació -->
+    <section class="hero-captacion">
+        <div class="hero-content-captacion">
+            <div class="badge-oferta">
+                🎁 OFERTA ESPECIAL - PRIMERA SESSIÓ GRATUÏTA
+            </div>
+            
+            <h1>
+                Transforma el teu cos amb <span class="highlight">Força + Trail + Muntanya</span>
+            </h1>
+            
+            <p>
+                Entrenament personalitzat a Barcelona i Girona. Entrenament professional i personalitzat.
+                <strong>Places limitades aquest mes.</strong>
+            </p>
+            
+            <div>
+                <a href="#formulari" class="cta-principal">
+                    <i class="fas fa-calendar-check"></i> Reserva GRATIS Ara
+                </a>
+                <a href="https://wa.me/34640915772?text=Hola!%20Vull%20informació%20sobre%20la%20sessió%20gratuïta" 
+                   class="cta-secundari" target="_blank" rel="noopener noreferrer">
+                    <i class="fab fa-whatsapp"></i> WhatsApp Directe
+                </a>
+            </div>
+            
+            <div class="trust-indicators">
+                <div class="trust-item">
+                    <i class="fas fa-check-circle"></i>
+                    <span>Entrenament individual</span>
+                </div>
+                <div class="trust-item">
+                    <i class="fas fa-star"></i>
+                    <span>Atenció personalitzada</span>
+                </div>
+                <div class="trust-item">
+                    <i class="fas fa-shield-alt"></i>
+                    <span>Primera sessió gratuïta</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Què Aconseguiràs -->
+    <section class="beneficis">
+        <div class="container">
+            <h2 class="section-title">Què aconseguiràs amb Wild Breathing?</h2>
+            <p class="section-subtitle">
+                Un mètode complet que combina força, tècnica i benestar per millorar el teu rendiment
+            </p>
+            
+            <div class="beneficis-grid">
+                <div class="benefici-card">
+                    <div class="benefici-icon">
+                        <i class="fas fa-running"></i>
+                    </div>
+                    <h3>Millora el teu Trail Running</h3>
+                    <p>
+                        Entrenament específic per córrer millor en muntanya. 
+                        Força funcional, tècnica de pujada/baixada i resistència.
+                    </p>
+                </div>
+                
+                <div class="benefici-card">
+                    <div class="benefici-icon">
+                        <i class="fas fa-spa"></i>
+                    </div>
+                    <h3>Yoga per Rendiment</h3>
+                    <p>
+                        Millora flexibilitat, recuperació i respiració. 
+                        Classes online i presencials adaptades a corredors.
+                    </p>
+                </div>
+                
+                <div class="benefici-card">
+                    <div class="benefici-icon">
+                        <i class="fas fa-mountain"></i>
+                    </div>
+                    <h3>Sortides Guiades</h3>
+                    <p>
+                        Trekking als Pirineus i Catalunya. Aprèn orientació, 
+                        seguretat i gaudeix amb grups reduïts.
+                    </p>
+                </div>
+                
+                <div class="benefici-card">
+                    <div class="benefici-icon">
+                        <i class="fas fa-dumbbell"></i>
+                    </div>
+                    <h3>Entrenament Funcional</h3>
+                    <p>
+                        Fes-te fort i previngui lesions. Sessions presencials 
+                        o plans online amb seguiment personalitzat.
+                    </p>
+                </div>
+                
+                <div class="benefici-card">
+                    <div class="benefici-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3>Comunitat Activa</h3>
+                    <p>
+                        Forma part d'una comunitat de persones apassionades 
+                        per la muntanya i l'entrenament.
+                    </p>
+                </div>
+                
+                <div class="benefici-card">
+                    <div class="benefici-icon">
+                        <i class="fas fa-laptop-house"></i>
+                    </div>
+                    <h3>Flexibilitat Total</h3>
+                    <p>
+                        Tria entre entrenament presencial a BCN/Girona o 
+                        plans online des de casa. T'adaptem a tu.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Urgència -->
+    <section class="urgencia">
+        <div class="container">
+            <h3>⏰ Només 5 places disponibles aquest mes</h3>
+            <p class="places-limitades">
+                Places limitades per garantir atenció personalitzada. Reserva avui!
+            </p>
+        </div>
+    </section>
+
+    <!-- Formulari de Captació -->
+    <section class="formulari-captacio" id="formulari">
+        <div class="container">
+            <div class="form-container">
+                <h2>🎁 Reserva la teva Sessió GRATUÏTA</h2>
+                <p>Places limitades. Completa el formulari i et contactarem en menys de 24h</p>
+                
+                <form action="https://formspree.io/f/mnjjarol" method="POST" id="formCaptacio">
+    <input type="text" name="_gotcha" style="display:none">
+    <input type="hidden" name="_next" value="https://wildbreathing.com/gracies.html">
+
+                    <div class="form-group">
+                        <label for="nom">Nom complet *</label>
+                        <input type="text" id="nom" name="nom" required placeholder="El teu nom">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="telefon">Telèfon / WhatsApp *</label>
+                        <input type="tel" id="telefon" name="telefon" required placeholder="+34 600 000 000">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" placeholder="el.teu@email.com">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="servei">Què t'interessa més? *</label>
+                        <select id="servei" name="servei" required>
+                            <option value="">Selecciona una opció</option>
+                            <option value="trail">Entrenament Trail Running</option>
+                            <option value="yoga">Yoga (Online o Presencial)</option>
+                            <option value="trekking">Sortides Guiades / Trekking</option>
+                            <option value="online">Pla Online Personalitzat</option>
+                            <option value="tot">Tot (Trail + Yoga + Trekking)</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="missatge">Explica'ns el teu objectiu (opcional)</label>
+                        <textarea id="missatge" name="missatge" rows="3" 
+                                  placeholder="Ex: Vull preparar-me per una ultra trail, millorar la meva tècnica, etc."></textarea>
+                    </div>
+                    
+                    <button type="submit" class="btn-submit">
+                        <i class="fas fa-paper-plane"></i> Enviar Sol·licitud GRATUÏTA
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- WhatsApp Float -->
+    <a href="https://wa.me/34640915772?text=Hola!%20Vull%20informació%20sobre%20Wild%20Breathing" 
+       class="whatsapp-float" target="_blank" rel="noopener noreferrer" title="Contacta per WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <script>
+        // Formulari amb redirecció a WhatsApp
+        document.getElementById('formCaptacio').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const nom = document.getElementById('nom').value;
+            const telefon = document.getElementById('telefon').value;
+            const email = document.getElementById('email').value;
+            const servei = document.getElementById('servei').value;
+            const missatge = document.getElementById('missatge').value;
+            
+            // Crear missatge per WhatsApp
+            let whatsappMsg = `Hola! Vull reservar la sessió GRATUÏTA 🎁\n\n`;
+            whatsappMsg += `📝 Nom: ${nom}\n`;
+            whatsappMsg += `📞 Telèfon: ${telefon}\n`;
+            if (email) whatsappMsg += `✉️ Email: ${email}\n`;
+            whatsappMsg += `🎯 M'interessa: ${servei}\n`;
+            if (missatge) whatsappMsg += `💬 Objectiu: ${missatge}\n`;
+            
+            // Redirigir a WhatsApp
+            const whatsappURL = `https://wa.me/34640915772?text=${encodeURIComponent(whatsappMsg)}`;
+            window.open(whatsappURL, '_blank');
+            
+            // Missatge de confirmació
+            alert('Gràcies! Ara t\'obrirem WhatsApp per confirmar la teva reserva. 🎉');
+        });
+        
+        // Scroll suau
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+    </script>
+<div style="text-align:center;padding:3rem 1rem;background:#F7F9FA">
+<h3 style="margin-bottom:1rem;color:#2C3E50">Ja ets soci?</h3>
+<p style="margin-bottom:1.5rem;color:#5A6C7D">Accedeix a la teva àrea privada amb vídeos i recursos exclusius</p>
+<a href="login.html" style="display:inline-flex;align-items:center;gap:0.5rem;padding:1rem 2rem;background:linear-gradient(135deg,#5AB9B8,#4A90A4);color:white;text-decoration:none;border-radius:50px;font-weight:600"><i class="fas fa-lock"></i> Accedir com a Soci</a>
+</div>
+
+<div style="text-align:center;padding:2rem 1rem;background:white">
+<h4 style="margin-bottom:1rem;color:#2C3E50">Segueix-nos a Instagram</h4>
+<div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;margin-bottom:1rem">
+<a href="https://instagram.com/lauraramytrail" target="_blank" rel="noopener noreferrer" style="display:flex;align-items:center;gap:0.5rem;padding:0.8rem 1.5rem;background:#E1306C;color:white;text-decoration:none;border-radius:50px;font-weight:600"><i class="fab fa-instagram"></i> @lauraramytrail</a>
+<a href="https://instagram.com/lauraramy" target="_blank" rel="noopener noreferrer" style="display:flex;align-items:center;gap:0.5rem;padding:0.8rem 1.5rem;background:#833AB4;color:white;text-decoration:none;border-radius:50px;font-weight:600"><i class="fab fa-instagram"></i> @lauraramy</a>
+</div>
+<p style="color:#5A6C7D;font-size:0.9rem">Professional (@lauraramytrail) | Personal (@lauraramy)</p>
+</div>
+</body>
+</html>

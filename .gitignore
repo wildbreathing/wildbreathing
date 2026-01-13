@@ -1,0 +1,30 @@
+# Sistema Operativo
+.DS_Store
+Thumbs.db
+
+# Editores
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Logs
+*.log
+npm-debug.log*
+
+# Archivos temporales
+*.tmp
+*.temp
+
+# Variables de entorno
+.env
+.env.local
+.env.*.local
+
+# Node modules (si se añaden en el futuro)
+node_modules/
+
+# Backup files
+*.bak
+*.backup

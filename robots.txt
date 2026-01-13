@@ -1,0 +1,32 @@
+# robots.txt para Wild Breathing
+# Optimizado para SEO
+
+User-agent: *
+Allow: /
+
+# Sitemap
+Sitemap: https://wildbreathing.com/sitemap.xml
+
+# No indexar panel de administración
+Disallow: /admin-crm.html
+
+# Permitir rastreo de recursos importantes
+Allow: /css/
+Allow: /js/
+Allow: /images/
+
+# Evitar duplicados de URLs con parámetros de seguimiento
+Disallow: /*?utm_*
+Disallow: /*?ref=*
+Disallow: /*?fbclid=*
+
+# Rastreadores específicos
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+# Crawl delay para bots lentos
+User-agent: *
+Crawl-delay: 1

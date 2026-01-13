@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Àrea Socis - Wild Breathing</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        body {
+            font-family: 'Nunito', sans-serif;
+            background: linear-gradient(135deg, rgba(90, 185, 184, 0.05) 0%, rgba(74, 144, 164, 0.05) 100%);
+            min-height: 100vh;
+        }
+        
+        .login-screen {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 2rem;
+        }
+        
+        .login-box {
+            max-width: 450px;
+            width: 100%;
+            background: white;
+            padding: 3rem;
+            border-radius: 1.5rem;
+            box-shadow: 0 8px 32px rgba(90, 185, 184, 0.2);
+        }
+        
+        .login-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        
+        .login-header h1 {
+            color: var(--color-primary);
+            margin-bottom: 0.5rem;
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--color-text-dark);
+        }
+        
+        .form-group input {
+            width: 100%;
+            padding: 0.875rem 1rem;
+            border: 2px solid #E8F4F4;
+            border-radius: 0.75rem;
+            font-family: 'Nunito', sans-serif;
+            font-size: 1rem;
+        }
+        
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--color-primary);
+            background: rgba(90, 185, 184, 0.05);
+        }
+        
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 1rem 2rem;
+            background: linear-gradient(135deg, #5AB9B8 0%, #4A90A4 100%);
+            color: white;
+            border-radius: 50px;
+            font-weight: 700;
+            border: none;
+            cursor: pointer;
+            width: 100%;
+            font-size: 1.1rem;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(90, 185, 184, 0.4);
+        }
+        
+        .btn-secondary {
+            background: linear-gradient(135deg, #f0f0f0 0%, #e0e0e0 100%);
+            color: #333;
+            margin-top: 1rem;
+        }
+        
+        .error-message, .success-message {
+            padding: 0.75rem 1rem;
+            border-radius: 0.5rem;
+            margin-bottom: 1rem;
+            display: none;
+        }
+        
+        .error-message {
+            background: rgba(255, 0, 0, 0.1);
+            color: #d32f2f;
+        }
+        
+        .success-message {
+            background: rgba(76, 175, 80, 0.1);
+            color: #388e3c;
+        }
+        
+        .forgot-password {
+            text-align: center;
+            margin-top: 1rem;
+        }
+        
+        .forgot-password a {
+            color: var(--color-primary);
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+        
+        .forgot-password a:hover {
+            text-decoration: underline;
+        }
+        
+        .dashboard-screen {
+            display: none;
+            padding: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .dashboard-header {
+            background: white;
+            padding: 2rem;
+            border-radius: 1.5rem;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        
+        .dashboard-header h1 {
+            color: var(--color-primary);
+            margin: 0;
+        }
+        
+        .user-actions {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        
+        .btn-small {
+            padding: 0.5rem 1rem;
+            font-size: 0.9rem;
+            width: auto;
+        }
+        
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .dashboard-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 1.5rem;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+        
+        .dashboard-card h2 {
+            color: var(--color-primary);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .schedule-item {
+            padding: 1rem;
+            background: rgba(90, 185, 184, 0.05);
+            border-radius: 0.75rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .schedule-item strong {
+            color: var(--color-primary);
+        }
+        
+        /* Modal para cambiar contraseña */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal-content {
+            background: white;
+            padding: 2rem;
+            border-radius: 1.5rem;
+            max-width: 500px;
+            width: 90%;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+        }
+        
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+        
+        .modal-header h2 {
+            color: var(--color-primary);
+            margin: 0;
+        }
+        
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #999;
+        }
+        
+        .close-modal:hover {
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+    <!-- PANTALLA DE LOGIN -->
+    <div class="login-screen" id="loginScreen">
+        <div class="login-box">
+            <div class="login-header">
+                <h1>🏔️ Àrea Socis</h1>
+                <p>Inicia sessió per accedir al contingut exclusiu</p>
+            </div>
+            
+            <div class="error-message" id="errorMessage"></div>
+            
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="username">Usuari</label>
+                    <input type="text" id="username" name="username" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="password">Contrasenya</label>
+                    <input type="password" id="password" name="password" required>
+                </div>
+                
+                <button type="submit" class="btn">
+                    <i class="fas fa-sign-in-alt"></i>
+                    Iniciar sessió
+                </button>
+                
+                <div class="forgot-password">
+                    <a href="reset-password.html">He oblidat la meva contrasenya</a>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <!-- PANTALLA DE DASHBOARD -->
+    <div class="dashboard-screen" id="dashboardScreen">
+        <div class="dashboard-header">
+            <div>
+                <h1 id="welcomeMessage">Benvingut/da! 🏔️</h1>
+                <p>Accés a contingut exclusiu per socis</p>
+            </div>
+            <div class="user-actions">
+                <button class="btn btn-small" onclick="openChangePasswordModal()">
+                    <i class="fas fa-key"></i> Canviar Contrasenya
+                </button>
+                <button class="btn btn-small btn-secondary" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i> Tancar sessió
+                </button>
+            </div>
+        </div>
+        
+        <div class="dashboard-grid">
+            <div class="dashboard-card">
+                <h2><i class="fas fa-calendar-alt"></i> Horaris</h2>
+                <h3>Entrenament funcional a Fonteta</h3>
+                <div class="schedule-item">
+                    <strong>📅 Dilluns</strong><br>
+                    🕐 17:20h
+                </div>
+                <div class="schedule-item">
+                    <strong>📅 Dimecres</strong><br>
+                    🕐 17:20h
+                </div>
+                <p style="margin-top: 1rem; color: #666; font-size: 0.9rem;">
+                    📍 Fonteta, Baix Empordà<br>
+                    ⏱️ Durada: 1h - 1h15m<br>
+                    💪 Força funcional · Tècnica · Carrera
+                </p>
+            </div>
+            
+            <div class="dashboard-card">
+                <h2><i class="fas fa-video"></i> Vídeos i Classes</h2>
+                <p>Contingut en preparació...</p>
+                <p style="color: #666; font-size: 0.9rem;">Properament trobaràs aquí classes gravades de yoga i entrenament</p>
+            </div>
+            
+            <div class="dashboard-card">
+                <h2><i class="fas fa-dumbbell"></i> Plans d'Entrenament</h2>
+                <p>Els teus plans personalitzats</p>
+                <p style="color: #666; font-size: 0.9rem;">Properament: plans descarregables</p>
+            </div>
+            
+            <div class="dashboard-card">
+                <h2><i class="fas fa-users"></i> Comunitat</h2>
+                <p>Connecta amb altres socis</p>
+                <a href="https://wa.me/34640915772" class="btn" style="margin-top: 1rem;">
+                    <i class="fab fa-whatsapp"></i> Grup de WhatsApp
+                </a>
+            </div>
+            
+            <div class="dashboard-card">
+                <h2><i class="fas fa-mountain"></i> Properes Sortides</h2>
+                <p>Detalls de les pròximes sortides guiades</p>
+                <p style="color: #666; font-size: 0.9rem;">T'informarem per WhatsApp</p>
+            </div>
+            
+            <div class="dashboard-card">
+                <h2><i class="fas fa-phone"></i> Contacte</h2>
+                <p><strong>📱 WhatsApp:</strong> 640 915 772</p>
+                <p><strong>📧 Email:</strong> lauraramy.esport@gmail.com</p>
+                <p><strong>📸 Instagram:</strong> @lauraramytrail</p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- MODAL CAMBIAR CONTRASEÑA -->
+    <div class="modal" id="changePasswordModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Canviar Contrasenya</h2>
+                <button class="close-modal" onclick="closeChangePasswordModal()">&times;</button>
+            </div>
+            
+            <div class="error-message" id="modalErrorMessage"></div>
+            <div class="success-message" id="modalSuccessMessage"></div>
+            
+            <form id="changePasswordForm">
+                <div class="form-group">
+                    <label for="oldPassword">Contrasenya actual</label>
+                    <input type="password" id="oldPassword" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="newPassword">Nova contrasenya</label>
+                    <input type="password" id="newPassword" required minlength="6">
+                    <small style="color: #666;">Mínim 6 caràcters</small>
+                </div>
+                
+                <div class="form-group">
+                    <label for="confirmPassword">Confirma nova contrasenya</label>
+                    <input type="password" id="confirmPassword" required>
+                </div>
+                
+                <button type="submit" class="btn">
+                    <i class="fas fa-save"></i> Guardar nova contrasenya
+                </button>
+            </form>
+        </div>
+    </div>
+    
+    <script>
+        // URL de la API de Google Sheets
+        const API_URL = 'https://script.google.com/macros/s/AKfycbwx3nGCICqu4Y7BGBOOPhYNRyheUSmp356uPEfW5_Sr0naRzjUWBUi-JPf3-bO9eFkW4g/exec';
+        
+        // LOGIN
+        document.getElementById('loginForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            const errorMessage = document.getElementById('errorMessage');
+            
+            try {
+                const response = await fetch(`${API_URL}?action=login&username=${encodeURIComponent(username)}&password=${encodeURIComponent(password)}`);
+                const data = await response.json();
+                
+                if (data.success) {
+                    // Guardar datos en localStorage
+                    localStorage.setItem('wildbreathing_user', username);
+                    localStorage.setItem('wildbreathing_name', data.name);
+                    
+                    // Mostrar dashboard
+                    showDashboard(data.name);
+                } else {
+                    errorMessage.textContent = data.message;
+                    errorMessage.style.display = 'block';
+                }
+            } catch (error) {
+                errorMessage.textContent = 'Error de connexió. Intenta-ho de nou.';
+                errorMessage.style.display = 'block';
+            }
+        });
+        
+        // Verificar si ya hay sesión iniciada
+        window.addEventListener('load', function() {
+            const savedUser = localStorage.getItem('wildbreathing_user');
+            const savedName = localStorage.getItem('wildbreathing_name');
+            
+            if (savedUser && savedName) {
+                showDashboard(savedName);
+            }
+        });
+        
+        function showDashboard(name) {
+            document.getElementById('loginScreen').style.display = 'none';
+            document.getElementById('dashboardScreen').style.display = 'block';
+            document.getElementById('welcomeMessage').textContent = `Benvingut/da, ${name}! 🏔️`;
+        }
+        
+        function logout() {
+            localStorage.removeItem('wildbreathing_user');
+            localStorage.removeItem('wildbreathing_name');
+            document.getElementById('loginScreen').style.display = 'flex';
+            document.getElementById('dashboardScreen').style.display = 'none';
+            document.getElementById('loginForm').reset();
+        }
+        
+        // CAMBIAR CONTRASEÑA
+        function openChangePasswordModal() {
+            document.getElementById('changePasswordModal').style.display = 'flex';
+        }
+        
+        function closeChangePasswordModal() {
+            document.getElementById('changePasswordModal').style.display = 'none';
+            document.getElementById('changePasswordForm').reset();
+            document.getElementById('modalErrorMessage').style.display = 'none';
+            document.getElementById('modalSuccessMessage').style.display = 'none';
+        }
+        
+        document.getElementById('changePasswordForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const username = localStorage.getItem('wildbreathing_user');
+            const oldPassword = document.getElementById('oldPassword').value;
+            const newPassword = document.getElementById('newPassword').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            
+            const errorMessage = document.getElementById('modalErrorMessage');
+            const successMessage = document.getElementById('modalSuccessMessage');
+            
+            errorMessage.style.display = 'none';
+            successMessage.style.display = 'none';
+            
+            // Validar que las contraseñas coincidan
+            if (newPassword !== confirmPassword) {
+                errorMessage.textContent = 'Les contrasenyes no coincideixen';
+                errorMessage.style.display = 'block';
+                return;
+            }
+            
+            try {
+                const response = await fetch(`${API_URL}?action=changePassword&username=${encodeURIComponent(username)}&oldPassword=${encodeURIComponent(oldPassword)}&newPassword=${encodeURIComponent(newPassword)}`);
+                const data = await response.json();
+                
+                if (data.success) {
+                    successMessage.textContent = data.message;
+                    successMessage.style.display = 'block';
+                    
+                    // Cerrar modal después de 2 segundos
+                    setTimeout(() => {
+                        closeChangePasswordModal();
+                    }, 2000);
+                } else {
+                    errorMessage.textContent = data.message;
+                    errorMessage.style.display = 'block';
+                }
+            } catch (error) {
+                errorMessage.textContent = 'Error de connexió. Intenta-ho de nou.';
+                errorMessage.style.display = 'block';
+            }
+        });
+    </script>
+</body>
+</html>

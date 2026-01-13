@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registre - Wild Breathing</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .login-container {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, rgba(90, 185, 184, 0.1) 0%, rgba(74, 144, 164, 0.1) 100%);
+            padding: 2rem;
+        }
+        
+        .login-box {
+            max-width: 500px;
+            width: 100%;
+            background: white;
+            padding: 3rem;
+            border-radius: 1.5rem;
+            box-shadow: 0 8px 32px rgba(90, 185, 184, 0.2);
+        }
+        
+        .login-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        
+        .login-header h1 {
+            color: var(--color-primary);
+            margin-bottom: 0.5rem;
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--color-text-dark);
+        }
+        
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.875rem 1rem;
+            border: 2px solid #E8F4F4;
+            border-radius: 0.75rem;
+            font-family: 'Nunito', sans-serif;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+        
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--color-primary);
+            background: rgba(90, 185, 184, 0.05);
+        }
+        
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 1rem 2rem;
+            background: linear-gradient(135deg, #5AB9B8 0%, #4A90A4 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 700;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            width: 100%;
+            justify-content: center;
+            font-size: 1.1rem;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(90, 185, 184, 0.4);
+        }
+        
+        .info-box {
+            background: rgba(90, 185, 184, 0.1);
+            padding: 1rem;
+            border-radius: 0.75rem;
+            margin-bottom: 1.5rem;
+            font-size: 0.9rem;
+            color: var(--color-text-medium);
+        }
+        
+        .back-link {
+            text-align: center;
+            margin-top: 1.5rem;
+        }
+        
+        .back-link a {
+            color: var(--color-primary);
+            text-decoration: none;
+            font-weight: 600;
+        }
+        
+        .back-link a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <div class="login-box">
+            <div class="login-header">
+                <h1><i class="fas fa-mountain"></i> Wild Breathing</h1>
+                <p style="color: var(--color-text-medium);">Sol·licitud de registre</p>
+            </div>
+            
+            <div class="info-box">
+                <p><i class="fas fa-info-circle"></i> Omple el formulari i rebràs un email amb les instruccions d'accés.</p>
+            </div>
+            
+            <form id="registerForm" action="https://formspree.io/f/mnjjarol" method="POST">
+                <input type="hidden" name="_subject" value="Nova Sol·licitud de Registre - Wild Breathing">
+                <input type="hidden" name="_next" value="https://wildbreathing.com/gracies.html">
+                <input type="text" name="_gotcha" style="display:none">
+                
+                <div class="form-group">
+                    <label for="nombre"><i class="fas fa-user"></i> Nom complet *</label>
+                    <input type="text" id="nombre" name="nombre" required placeholder="El teu nom i cognoms">
+                </div>
+                
+                <div class="form-group">
+                    <label for="email"><i class="fas fa-envelope"></i> Email *</label>
+                    <input type="email" id="email" name="email" required placeholder="el_teu_email@exemple.com">
+                </div>
+                
+                <div class="form-group">
+                    <label for="telefono"><i class="fas fa-phone"></i> Telèfon / WhatsApp *</label>
+                    <input type="tel" id="telefono" name="telefono" required placeholder="+34 640 915 772">
+                </div>
+                
+                <div class="form-group">
+                    <label for="ciudad"><i class="fas fa-map-marker-alt"></i> Ciutat</label>
+                    <input type="text" id="ciudad" name="ciudad" placeholder="Barcelona, Girona, etc.">
+                </div>
+                
+                <div class="form-group">
+                    <label for="mensaje"><i class="fas fa-comment"></i> Missatge (opcional)</label>
+                    <textarea id="mensaje" name="mensaje" rows="3" placeholder="Explica'ns una mica sobre tu i els teus objectius..."></textarea>
+                </div>
+                
+                <button type="submit" class="btn">
+                    <i class="fas fa-paper-plane"></i> Enviar Sol·licitud
+                </button>
+            </form>
+            
+            <div class="back-link">
+                <a href="index.html"><i class="fas fa-arrow-left"></i> Tornar a l'inici</a>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        document.getElementById('registerForm').addEventListener('submit', function(e) {
+            const btn = this.querySelector('button[type="submit"]');
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Enviant...';
+            btn.disabled = true;
+        });
+    </script>
+</body>
+</html>

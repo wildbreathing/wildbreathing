@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="canonical" href="https://wildbreathing.com/sobre-mi.html">
+    <title>Sobre Laura | Wild Breathing - Entrenadora de Força i Trail</title>
+    <meta name="description" content="Laura Ramírez, entrenadora personal especialitzada en força funcional i trail running a Girona i Barcelona. Guia de muntanya certificada.">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Nunito:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+    :root {
+        --primary: #5AB9B8;
+        --primary-dark: #429190;
+        --secondary: #8B7355;
+        --accent: #4A90A4;
+        --sage: #87A878;
+        --text-dark: #2C3E50;
+        --text-medium: #5A6C7D;
+        --bg-light: #F7F9FA;
+    }
+    
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+    
+    body {
+        font-family: 'Nunito', sans-serif;
+        color: var(--text-dark);
+        line-height: 1.6;
+        overflow-x: hidden;
+    }
+    
+    h1, h2, h3, h4 {
+        font-family: 'Poppins', sans-serif;
+        line-height: 1.2;
+    }
+    
+    .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 1rem;
+        width: 100%;
+    }
+    
+    /* Navigation */
+    .navbar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        background: rgba(255, 255, 255, 0.98);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid rgba(90, 185, 184, 0.1);
+        box-shadow: 0 2px 20px rgba(0, 0, 0, 0.05);
+        z-index: 1000;
+        padding: 1rem 0;
+    }
+    
+    .nav-container {
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 0 1rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+    
+    .logo {
+        display: flex;
+        align-items: center;
+        gap: 0.8rem;
+        text-decoration: none;
+        color: var(--primary);
+        font-family: 'Poppins', sans-serif;
+        font-weight: 800;
+        font-size: 1.5rem;
+    }
+    
+    .logo i {
+        font-size: 2rem;
+    }
+    
+    .nav-menu {
+        display: flex;
+        list-style: none;
+        gap: 0.5rem;
+        align-items: center;
+    }
+    
+    .nav-menu a {
+        text-decoration: none;
+        color: var(--text-dark);
+        padding: 0.8rem 1.5rem;
+        border-radius: 10px;
+        font-weight: 600;
+        transition: all 0.3s ease;
+    }
+    
+    .nav-menu a:hover,
+    .nav-menu a.active {
+        background: var(--bg-light);
+        color: var(--primary);
+    }
+    
+    .btn-nav-login {
+        background: linear-gradient(135deg, var(--primary), var(--accent));
+        color: white !important;
+        padding: 0.8rem 1.5rem !important;
+        border-radius: 50px !important;
+    }
+    
+    /* Hero Sobre Mi */
+    .hero-sobre-mi {
+        min-height: 60vh;
+        display: flex;
+        align-items: center;
+        background: linear-gradient(135deg, rgba(90,185,184,0.95) 0%, rgba(74,144,164,0.9) 100%),
+                    url('https://images.unsplash.com/photo-1476480862126-209bfaa8edc8?w=1920&q=80') center/cover;
+        padding: 8rem 1rem 4rem;
+        text-align: center;
+        color: white;
+        margin-top: 70px;
+    }
+    
+    .hero-sobre-mi h1 {
+        font-size: clamp(2.5rem, 5vw, 4rem);
+        margin-bottom: 1rem;
+        text-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+    }
+    
+    .hero-sobre-mi p {
+        font-size: clamp(1.1rem, 2vw, 1.4rem);
+        opacity: 0.95;
+        max-width: 700px;
+        margin: 0 auto;
+        font-style: italic;
+    }
+    
+    /* Sobre Mi Content */
+    .sobre-mi-content {
+        padding: 5rem 1rem;
+        background: white;
+    }
+    
+    .sobre-mi-grid {
+        display: grid;
+        grid-template-columns: 1fr 1.5fr;
+        gap: 4rem;
+        align-items: start;
+        max-width: 1100px;
+        margin: 0 auto;
+    }
+    
+    .sobre-mi-sidebar {
+        position: sticky;
+        top: 100px;
+    }
+    
+    .profile-card {
+        background: var(--bg-light);
+        border-radius: 20px;
+        padding: 2rem;
+        text-align: center;
+    }
+    
+    .profile-image {
+        width: 200px;
+        height: 200px;
+        border-radius: 50%;
+        margin: 0 auto 1.5rem;
+        border: 4px solid var(--primary);
+        box-shadow: 0 10px 30px rgba(90, 185, 184, 0.3);
+        background-size: cover;
+        background-position: center;
+    }
+    
+    .profile-card h3 {
+        font-size: 1.8rem;
+        color: var(--text-dark);
+        margin-bottom: 0.5rem;
+    }
+    
+    .profile-card .subtitle {
+        color: var(--primary);
+        font-weight: 600;
+        font-size: 1.1rem;
+        margin-bottom: 1.5rem;
+    }
+    
+    .certifications {
+        text-align: left;
+        margin-top: 2rem;
+    }
+    
+    .certifications h4 {
+        color: var(--text-dark);
+        margin-bottom: 1rem;
+        font-size: 1.2rem;
+    }
+    
+    .cert-item {
+        display: flex;
+        align-items: center;
+        gap: 0.8rem;
+        padding: 0.8rem;
+        background: white;
+        border-radius: 10px;
+        margin-bottom: 0.8rem;
+    }
+    
+    .cert-item i {
+        color: var(--sage);
+        font-size: 1.3rem;
+    }
+    
+    .social-links {
+        display: flex;
+        justify-content: center;
+        gap: 1rem;
+        margin-top: 2rem;
+    }
+    
+    .social-links a {
+        width: 50px;
+        height: 50px;
+        background: linear-gradient(135deg, var(--primary), var(--accent));
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        text-decoration: none;
+        font-size: 1.5rem;
+        transition: all 0.3s ease;
+    }
+    
+    .social-links a:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 30px rgba(90, 185, 184, 0.4);
+    }
+    
+    .sobre-mi-text h2 {
+        font-size: clamp(2rem, 4vw, 2.8rem);
+        color: var(--text-dark);
+        margin-bottom: 1.5rem;
+    }
+    
+    .sobre-mi-text h3 {
+        font-size: 1.6rem;
+        color: var(--primary);
+        margin: 2.5rem 0 1rem;
+    }
+    
+    .sobre-mi-text p {
+        font-size: 1.1rem;
+        color: var(--text-medium);
+        line-height: 1.8;
+        margin-bottom: 1.5rem;
+    }
+    
+    .quote-box {
+        background: linear-gradient(135deg, rgba(90,185,184,0.1) 0%, rgba(74,144,164,0.1) 100%);
+        border-left: 4px solid var(--primary);
+        padding: 2rem;
+        border-radius: 10px;
+        margin: 2.5rem 0;
+        font-style: italic;
+        font-size: 1.2rem;
+        color: var(--text-dark);
+    }
+    
+    .experience-list {
+        list-style: none;
+        margin: 1.5rem 0;
+    }
+    
+    .experience-list li {
+        padding: 1rem;
+        background: var(--bg-light);
+        border-radius: 10px;
+        margin-bottom: 1rem;
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+    }
+    
+    .experience-list i {
+        color: var(--primary);
+        font-size: 1.5rem;
+    }
+    
+    /* Especialitats */
+    .especialitats-section {
+        padding: 5rem 1rem;
+        background: var(--bg-light);
+    }
+    
+    .section-header {
+        text-align: center;
+        margin-bottom: 4rem;
+    }
+    
+    .section-header h2 {
+        font-size: clamp(2rem, 4vw, 3rem);
+        color: var(--text-dark);
+        margin-bottom: 1rem;
+    }
+    
+    .especialitats-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 2rem;
+        max-width: 1000px;
+        margin: 0 auto;
+    }
+    
+    .especialitat-card {
+        background: white;
+        padding: 2rem;
+        border-radius: 20px;
+        text-align: center;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        transition: all 0.3s ease;
+    }
+    
+    .especialitat-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 15px 40px rgba(90, 185, 184, 0.2);
+    }
+    
+    .especialitat-icon {
+        width: 80px;
+        height: 80px;
+        background: linear-gradient(135deg, var(--primary), var(--accent));
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 1.5rem;
+        font-size: 2.5rem;
+        color: white;
+    }
+    
+    .especialitat-card h3 {
+        font-size: 1.4rem;
+        color: var(--text-dark);
+        margin-bottom: 1rem;
+    }
+    
+    .especialitat-card p {
+        color: var(--text-medium);
+        line-height: 1.6;
+    }
+    
+    /* CTA */
+    .cta-section {
+        padding: 5rem 1rem;
+        background: linear-gradient(135deg, rgba(135,168,120,0.95) 0%, rgba(107,138,95,0.9) 100%),
+                    url('https://images.unsplash.com/photo-1551632811-561732d1e306?w=1920&q=80') center/cover;
+        text-align: center;
+        color: white;
+    }
+    
+    .cta-section h2 {
+        font-size: clamp(2rem, 4vw, 3rem);
+        margin-bottom: 1rem;
+    }
+    
+    .cta-section p {
+        font-size: 1.2rem;
+        margin-bottom: 2rem;
+        opacity: 0.95;
+    }
+    
+    .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 1.2rem 3rem;
+        border-radius: 50px;
+        text-decoration: none;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        font-size: 1.1rem;
+    }
+    
+    .btn-primary {
+        background: white;
+        color: var(--primary);
+    }
+    
+    .btn-primary:hover {
+        background: var(--bg-light);
+        transform: translateY(-3px);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    }
+    
+    /* Footer */
+    .footer {
+        background: var(--text-dark);
+        color: white;
+        padding: 4rem 1rem 2rem;
+    }
+    
+    .footer-content {
+        max-width: 1200px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 3rem;
+        margin-bottom: 3rem;
+    }
+    
+    .footer-col h3,
+    .footer-col h4 {
+        color: var(--primary);
+        margin-bottom: 1.5rem;
+    }
+    
+    .footer-col p,
+    .footer-col ul li a {
+        color: rgba(255, 255, 255, 0.8);
+        line-height: 1.8;
+    }
+    
+    .footer-col ul {
+        list-style: none;
+    }
+    
+    .footer-col ul li {
+        margin-bottom: 0.8rem;
+    }
+    
+    .footer-col ul li a {
+        text-decoration: none;
+        transition: color 0.3s ease;
+    }
+    
+    .footer-col ul li a:hover {
+        color: var(--primary);
+    }
+    
+    .footer-social {
+        display: flex;
+        gap: 1rem;
+        margin-top: 1rem;
+    }
+    
+    .footer-social a {
+        width: 40px;
+        height: 40px;
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        text-decoration: none;
+        transition: all 0.3s ease;
+    }
+    
+    .footer-social a:hover {
+        background: var(--primary);
+        transform: translateY(-3px);
+    }
+    
+    .footer-bottom {
+        text-align: center;
+        padding-top: 2rem;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        color: rgba(255, 255, 255, 0.6);
+    }
+    
+    /* WhatsApp Float */
+    .whatsapp-float {
+        position: fixed;
+        bottom: 30px;
+        right: 30px;
+        background: #25D366;
+        color: white;
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 2rem;
+        box-shadow: 0 4px 20px rgba(37, 211, 102, 0.4);
+        z-index: 999;
+        text-decoration: none;
+        transition: all 0.3s ease;
+        animation: bounce 2s infinite;
+    }
+    
+    .whatsapp-float:hover {
+        transform: scale(1.1);
+        box-shadow: 0 6px 30px rgba(37, 211, 102, 0.6);
+    }
+    
+    @keyframes bounce {
+        0%, 20%, 50%, 80%, 100% {
+            transform: translateY(0);
+        }
+        40% {
+            transform: translateY(-10px);
+        }
+        60% {
+            transform: translateY(-5px);
+        }
+    }
+    
+    /* Mobile Toggle */
+    .mobile-toggle {
+        display: none;
+        background: none;
+        border: none;
+        font-size: 1.8rem;
+        color: var(--primary);
+        cursor: pointer;
+    }
+    
+    @media (max-width: 968px) {
+        .sobre-mi-grid {
+            grid-template-columns: 1fr;
+            gap: 3rem;
+        }
+        
+        .sobre-mi-sidebar {
+            position: static;
+        }
+    }
+    
+    @media (max-width: 768px) {
+        .mobile-toggle {
+            display: block;
+        }
+        
+        .nav-menu {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background: white;
+            flex-direction: column;
+            padding: 1rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            display: none;
+        }
+        
+        .nav-menu.active {
+            display: flex;
+        }
+        
+        .hero-sobre-mi {
+            padding: 6rem 1rem 3rem;
+        }
+        
+        .especialitats-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <i class="fas fa-mountain-sun"></i>
+                Wild Breathing
+            </a>
+            <ul class="nav-menu">
+                <li><a href="#" onclick="window.location.href='index.html'">Inici</a></li>
+                <li><a href="#" onclick="window.location.href='sobre-mi.html'" class="active">Sobre mi</a></li>
+                <li><a href="#" onclick="window.location.href='captacion.html'">Prova Gratuïta</a></li>
+                <li><a href="#" onclick="window.location.href='contacte.html'">Contacte</a></li>
+                <li><a href="#" onclick="window.location.href='login.html'" class="btn-nav-login">Àrea Socis</a></li>
+            </ul>
+            <button class="mobile-toggle" onclick="toggleMenu()">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="hero-sobre-mi">
+        <div class="container">
+            <h1>Laura Ramírez</h1>
+            <p>"El trail és el meu camí, la meva passió. Correr per la muntanya no és només un repte físic, és la forma en què descobreixo qui sóc en cada cim, en cada pas, en cada caiguda i en cada victòria."</p>
+        </div>
+    </section>
+
+    <!-- Sobre Mi Content -->
+    <section class="sobre-mi-content">
+        <div class="container">
+            <div class="sobre-mi-grid">
+                <!-- Sidebar -->
+                <div class="sobre-mi-sidebar">
+                    <div class="profile-card">
+                        <div class="profile-image" style="background-image: url('images/laura-montserrat.jpg'); background-size: cover; background-position: center;">
+                        </div>
+                        <h3>Laura Ramírez</h3>
+                        <p class="subtitle">Entrenadora Personal<br>& Guia de Muntanya</p>
+                        
+                        <div class="certifications">
+                            <h4>Certificacions</h4>
+                            <div class="cert-item">
+                                <i class="fas fa-certificate"></i>
+                                <span>Certificat de Professionalitat</span>
+                            </div>
+                            <div class="cert-item">
+                                <i class="fas fa-mountain"></i>
+                                <span>Guia Baixa i Mitjana Muntanya</span>
+                            </div>
+                            <div class="cert-item">
+                                <i class="fas fa-dumbbell"></i>
+                                <span>Entrenadora Funcional</span>
+                            </div>
+                        </div>
+                        
+                        <div class="social-links">
+                            <a href="https://instagram.com/lauraramytrail" target="_blank" rel="noopener noreferrer" title="Instagram Entrenadora">
+                                <i class="fab fa-instagram"></i>
+                            </a>
+                            <a href="https://instagram.com/lauraramy" target="_blank" rel="noopener noreferrer" title="Instagram Personal">
+                                <i class="fab fa-instagram"></i>
+                            </a>
+                            <a href="https://wa.me/34640915772" target="_blank" rel="noopener noreferrer" title="WhatsApp">
+                                <i class="fab fa-whatsapp"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Main Content -->
+                <div class="sobre-mi-text">
+                    <h2>Qui sóc</h2>
+                    <p>
+                        Sóc Laura Ramírez Lozano, entrenadora personal independent especialitzada en <strong>entrenament de força funcional</strong> i <strong>trail running</strong>. Estic <strong>oficialment registrada al ROPEC</strong> (Registre Oficial de Professionals de l'Esport de Catalunya) amb el número <strong>062645</strong>, cosa que garanteix que tens davant una professional certificada.
+                    </p>
+                    <p>
+                        La muntanya és el meu refugi, la meva escola i el motor que m'impulsa a ajudar altres persones a descobrir el seu potencial.
+                    </p>
+                    <p>
+                        Amb <strong>formació oficial homologada</strong> pel Govern de Catalunya, estic certificada com a <strong>monitora esportiva de condicionament físic</strong> i <strong>guia de baixa i mitjana muntanya</strong>. He dedicat els últims anys a crear programes d'entrenament que combinen preparació física, tècnica de trail i la passió per la naturalesa.
+                    </p>
+                    
+                    <div class="quote-box">
+                        "El trail no és només un reto físic. És una manera de connectar amb tu mateix, amb la naturalesa i amb els teus límits. I quan els superes, tot canvia."
+                    </div>
+                    
+                    <h3>La meva experiència</h3>
+                    <p>
+                        Durant els últims anys, he treballat amb corredors de tots els nivells, des de persones que volen començar a córrer per muntanya fins a atletes que es preparen per competicions. La meva especialitat és l'<strong>entrenament de força específic per trail runners</strong>, perquè sé que la clau per millorar el rendiment està en una base sòlida de preparació física.
+                    </p>
+                    
+                    <ul class="experience-list">
+                        <li>
+                            <i class="fas fa-dumbbell"></i>
+                            <div>
+                                <strong>Entrenament funcional aire lliure</strong> - Sessions d'entrenament de força específic per muntanya
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fas fa-running"></i>
+                            <div>
+                                <strong>Preparació per corredors</strong> - Entrenament per curses populars i competicions
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fas fa-mountain"></i>
+                            <div>
+                                <strong>Training camps de trail</strong> - Caps de setmana intensius per millorar tècnica i rendiment
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fas fa-users"></i>
+                            <div>
+                                <strong>Creació de comunitat runner</strong> - Grups d'entrenament i sortides guiades
+                            </div>
+                        </li>
+                    </ul>
+                    
+                    <h3>Per què Wild Breathing?</h3>
+                    <p>
+                        Wild Breathing neix de la meva passió pel trail i la voluntat d'oferir un <strong>entrenament complet i personalitzat</strong>. No és només preparar-te físicament, sinó ajudar-te a descobrir el plaer de moure't per la muntanya amb confiança, força i seguretat.
+                    </p>
+                    <p>
+                        Treballo de manera <strong>independent</strong>, perquè això em permet adaptar-me al 100% a les necessitats de cada persona. Tant si entrenes a <strong>Girona</strong> o <strong>Barcelona</strong> de manera presencial, com si prefereixes un pla <strong>online</strong>, et garanteixo seguiment personalitzat i resultats reals.
+                    </p>
+                    
+                    <h3>La meva filosofia</h3>
+                    <p>
+                        Crec fermament que l'<strong>entrenament de força</strong> és la base per millorar com a trail runner. Molts corredors es centren només en córrer quilòmetres, però sense una preparació muscular adequada, el risc de lesió és alt i el rendiment queda limitat.
+                    </p>
+                    <p>
+                        El meu enfocament combina:
+                    </p>
+                    <ul class="experience-list">
+                        <li>
+                            <i class="fas fa-check-circle"></i>
+                            <strong>Força funcional</strong> per millorar potència i resistència
+                        </li>
+                        <li>
+                            <i class="fas fa-check-circle"></i>
+                            <strong>Tècnica de trail</strong> per córrer de manera eficient i segura
+                        </li>
+                        <li>
+                            <i class="fas fa-check-circle"></i>
+                            <strong>Sortides guiades</strong> per aplicar l'entrenament en entorn real
+                        </li>
+                        <li>
+                            <i class="fas fa-check-circle"></i>
+                            <strong>Yoga i mobilitat</strong> per recuperació i prevenció de lesions
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Especialitats -->
+    <section class="especialitats-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Les meves especialitats</h2>
+                <p>Àrees en les quals puc ajudar-te a millorar</p>
+            </div>
+            
+            <div class="especialitats-grid">
+                <div class="especialitat-card">
+                    <div class="especialitat-icon">
+                        <i class="fas fa-dumbbell"></i>
+                    </div>
+                    <h3>Força Funcional</h3>
+                    <p>Entrenament específic per millorar la teva potència, resistència muscular i prevenir lesions al trail.</p>
+                </div>
+                
+                <div class="especialitat-card">
+                    <div class="especialitat-icon">
+                        <i class="fas fa-running"></i>
+                    </div>
+                    <h3>Trail Running</h3>
+                    <p>Tècnica de pujada, baixada i carrera per muntanya. Plans personalitzats per tots els nivells.</p>
+                </div>
+                
+                <div class="especialitat-card">
+                    <div class="especialitat-icon">
+                        <i class="fas fa-mountain"></i>
+                    </div>
+                    <h3>Guia de Muntanya</h3>
+                    <p>Sortides guiades als Pirineus i muntanyes de Catalunya. Aprèn mentre entrenes en entorn real.</p>
+                </div>
+                
+                <div class="especialitat-card">
+                    <div class="especialitat-icon">
+                        <i class="fas fa-spa"></i>
+                    </div>
+                    <h3>Yoga & Mobilitat</h3>
+                    <p>Sessions de recuperació, flexibilitat i gestió de l'estrès. El complement perfecte per trail runners.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta-section">
+        <div class="container">
+            <h2>Vols entrenar amb mi?</h2>
+            <p>Primera sessió d'avaluació GRATUÏTA. Descobreix com puc ajudar-te a millorar.</p>
+            <a href="captacion.html" class="btn btn-primary">
+                <i class="fas fa-calendar-check"></i> Reserva Ara Gratis
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-col">
+                <h3>Wild Breathing</h3>
+                <p>Entrenament de força, trail running i trekking amb Laura Ramírez. Girona, Barcelona i online.</p>
+                <div class="footer-social">
+                    <a href="https://instagram.com/lauraramytrail" target="_blank" rel="noopener noreferrer"><i class="fab fa-instagram"></i></a>
+                    <a href="https://instagram.com/lauraramy" target="_blank" rel="noopener noreferrer"><i class="fab fa-instagram"></i></a>
+                    <a href="https://wa.me/34640915772" target="_blank" rel="noopener noreferrer"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-col">
+                <h4>Serveis</h4>
+                <ul>
+                    <li><a href="captacion.html"><i class="fas fa-dumbbell"></i> Entrenament de Força</a></li>
+                    <li><a href="captacion.html"><i class="fas fa-running"></i> Trail Running</a></li>
+                    <li><a href="captacion.html"><i class="fas fa-mountain"></i> Trekking Guiat</a></li>
+                    <li><a href="captacion.html"><i class="fas fa-spa"></i> Yoga Complement</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-col">
+                <h4>Contacte</h4>
+                <ul>
+                    <li><a href="tel:+34640915772"><i class="fas fa-phone"></i> 640 915 772</a></li>
+                    <li><a href="https://wa.me/34640915772"><i class="fab fa-whatsapp"></i> WhatsApp</a></li>
+                    <li><a href="mailto:info@wildbreathing.com"><i class="fas fa-envelope"></i> info@wildbreathing.com</a></li>
+                    <li><i class="fas fa-map-marker-alt"></i> Girona & Barcelona</li>
+                </ul>
+                <p style="margin-top: 1rem;"><strong>Bizum:</strong> 640 915 772</p>
+            </div>
+            
+            <div class="footer-col">
+                <h4>Links</h4>
+                <ul>
+                    <li><a href="index.html">Inici</a></li>
+                    <li><a href="sobre-mi.html">Sobre Laura</a></li>
+                    <li><a href="captacion.html">Prova Gratuïta</a></li>
+                    <li><a href="contacte.html">Contacte</a></li>
+                    <li><a href="login.html">Àrea Socis</a></li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2026 Wild Breathing | Laura Ramírez Lozano - Entrenadora Personal Independent</p>
+            <p style="font-size: 0.9rem; margin-top: 0.5rem;">Registrada al ROPEC (Registre Oficial de Professionals de l'Esport de Catalunya) - Núm. 062645</p>
+            <p>Instagram: <a href="https://instagram.com/lauraramytrail" target="_blank" rel="noopener noreferrer" style="color: var(--primary);">@lauraramytrail</a> (professional) | <a href="https://instagram.com/lauraramy" target="_blank" rel="noopener noreferrer" style="color: var(--primary);">@lauraramy</a> (personal)</p>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Float -->
+    <a href="https://wa.me/34640915772?text=Hola%20Laura!%20Vull%20informació%20sobre%20els%20entrenaments" class="whatsapp-float" target="_blank" rel="noopener noreferrer">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <script>
+    function toggleMenu() {
+        const menu = document.querySelector('.nav-menu');
+        menu.classList.toggle('active');
+    }
+    
+    document.addEventListener('DOMContentLoaded', function() {
+        document.querySelectorAll('.nav-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                document.querySelector('.nav-menu').classList.remove('active');
+            });
+        });
+    });
+    </script>
+</body>
+</html>
